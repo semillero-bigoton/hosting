@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Tío Bigote</title>
+    <style>
+        /* ====================================================
+           1. RESETEO Y VARIABLES
+           ==================================================== */
+        :root {
+            --mostaza: #f8c822;   
+            --verde: #0d5b36;     
+            --fondo-claro: #fff1ad; 
+            --texto-oscuro: #1a1a1a;
+            --texto-gris: #4a4a4a;
+            --naranja-hover: #ff8c00; 
+            --blanco: #ffffff;
+            --rappi: #FF441F;      
+            --pedidosya: #FF004D;  
+            --whatsapp: #25D366; /* Verde oficial de WhatsApp */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--fondo-claro);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            color: var(--texto-oscuro);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ====================================================
+           2. HEADER (Navegación)
+           ==================================================== */
+        .topbar {
+            position: sticky;
+            top: 0;
+            z-index: 50;
+            background: var(--mostaza);
+            backdrop-filter: blur(14px);
+            border-bottom: 3px solid var(--verde); 
+        }
+
+        .nav {
+            max-width: 1000px; 
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 16px 22px;
+        }
+
+        .brand {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            font-weight: 900;
+            color: var(--verde);
+            font-size: 1.4rem;
+            text-decoration: none; 
+            transition: transform 0.3s ease;
+        }
+
+        .brand:hover {
+            transform: scale(1.02); 
+        }
+
+        .logo-img {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        .links {
+            display: flex;
+            gap: 15px; 
+            align-items: center;
+        }
+
+        .nav-btn {
+            background-color: var(--blanco);
+            color: var(--verde);
+            text-decoration: none;
+            font-weight: 800;
+            font-size: 0.95rem;
+            padding: 0.7rem 1.5rem; 
+            border-radius: 12px; 
+            border: 2px solid var(--verde);
+            transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease, border-color 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            background-color: var(--naranja-hover);
+            color: var(--blanco);
+            border-color: var(--naranja-hover);
+            transform: scale(1.05); 
+        }
+
+        /* ====================================================
+           3. HERO SECTION
+           ==================================================== */
+        .hero-section {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 6rem 22px;
+            gap: 4rem;
+            min-height: 85vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+        }
+
+        .badge-yellow {
+            background-color: var(--mostaza);
+            color: #000;
+            font-weight: 900;
+            font-size: 0.9rem;
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            margin-bottom: 2rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border: 2px solid var(--texto-oscuro);
+        }
+
+        .hero-title {
+            font-size: clamp(4rem, 8vw, 6.5rem);
+            font-weight: 900;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: -2px;
+            color: var(--verde); 
+        }
+
+        .hero-desc {
+            font-size: 1.15rem;
+            color: var(--texto-gris);
+            max-width: 550px;
+            margin-bottom: 2.5rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn-delivery {
+            text-decoration: none;
+            font-weight: 800;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            color: var(--blanco);
+            transition: transform 0.3s ease, filter 0.3s ease;
+            font-size: 1rem;
+        }
+
+        .btn-delivery:hover {
+            transform: translateY(-3px);
+            filter: brightness(1.1);
+        }
+
+        .btn-rappi { background-color: var(--rappi); }
+        .btn-pedidosya { background-color: var(--pedidosya); }
+
+        .hero-image-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-image-wrapper img {
+            width: 100%;
+            max-width: 600px;
+            height: auto;
+            border-radius: 20px;
+            object-fit: cover;
+            border: none;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.15); 
+        }
+
+        /* ====================================================
+           4. SECCIÓN DE UBICACIÓN
+           ==================================================== */
+        .location-section {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 4rem 22px 8rem 22px; 
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: clamp(3rem, 6vw, 4.5rem);
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: -1.5px;
+            margin-bottom: 3rem;
+            color: var(--verde); 
+        }
+
+        .map-container {
+            width: 100%;
+            max-width: 1000px; 
+            margin: 0 auto;
+            border-radius: 24px;
+            overflow: hidden; 
+            border: 4px solid var(--verde); 
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 500px;
+            display: block;
+            border: none;
+        }
+
+        /* ====================================================
+           5. FOOTER (Pie de página)
+           ==================================================== */
+        .footer {
+            background-color: var(--mostaza); /* Fondo amarillo intenso */
+            padding: 3rem 22px; /* Menos alto que el de la imagen de ejemplo */
+            color: var(--texto-oscuro);
+            border-top: 4px solid var(--verde);
+        }
+
+        .footer-container {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1.2fr; /* 4 columnas ajustadas */
+            gap: 2rem;
+            align-items: center;
+        }
+
+        /* Imagen del logo en el footer */
+        .footer-logo {
+            width: 100%;
+            max-width: 220px;
+            height: auto;
+            object-fit: contain;
+        }
+
+        /* Títulos de las columnas */
+        .footer-col h3 {
+            font-size: 1.2rem;
+            font-weight: 900;
+            color: var(--verde);
+            margin-bottom: 1rem;
+        }
+
+        /* Enlaces y textos del footer */
+        .footer-col p {
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+        }
+
+        .footer-col a {
+            color: var(--texto-oscuro);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: var(--naranja-hover);
+            text-decoration: underline;
+        }
+
+        /* Botón de WhatsApp */
+        .btn-wa {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--whatsapp);
+            color: var(--blanco) !important; /* Importante para sobreescribir el color oscuro */
+            padding: 0.8rem 1.5rem;
+            border-radius: 50px;
+            text-decoration: none !important;
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            transition: transform 0.3s ease, filter 0.3s ease;
+        }
+
+        .btn-wa:hover {
+            transform: scale(1.05);
+            filter: brightness(1.1);
+        }
+
+        .wa-icon {
+            font-size: 1.3rem; /* Para el emoji o icono */
+        }
+
+        /* ====================================================
+           6. MEDIA QUERIES (Celulares y Tablets)
+           ==================================================== */
+        @media (max-width: 900px) {
+            .nav {
+                flex-direction: column;
+                gap: 1.5rem;
+            }
+            .links {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .hero-section {
+                flex-direction: column;
+                padding: 4rem 22px;
+                text-align: center;
+                gap: 3rem;
+            }
+            .hero-content { align-items: center; }
+            .hero-desc { text-align: center; }
+            .hero-buttons { justify-content: center; }
+
+            .map-container iframe {
+                height: 350px;
+            }
+
+            /* El footer pasa a una sola columna centrada */
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 2.5rem;
+            }
+            .footer-logo {
+                margin: 0 auto;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER / NAVEGACIÓN -->
+    <header class="topbar">
+        <nav class="nav">
+            <!-- La marca te lleva al inicio -->
+            <a href="index.html" class="brand">
+                <img src="iconobigote.png" alt="Logo El Tío Bigote" class="logo-img">
+                <div>El Tío Bigote</div>
+            </a>
+            
+            <!-- Botones amplios con efecto naranja -->
+            <div class="links">
+                <a href="conocenos.html" class="nav-btn">Sobre nosotros</a>
+                <a href="https://sites.google.com/pucp.edu.pe/extranet-tio-bigote/inicio" class="nav-btn">Aula virtual</a>
+                <a href="formulario.html" class="nav-btn">Postula aquí</a>
+            </div>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="badge-yellow">
+                📍 FRENTE A LA PUCP DESDE 2001
+            </div>
+            
+            <h1 class="hero-title">El Tío<br>Bigote</h1>
+            
+            <p class="hero-desc">
+                Lo que empezó como un puesto pequeño frente a la PUCP se transformó en un punto de encuentro para miles de estudiantes. Hoy seguimos sirviendo con la misma receta y el mismo corazón.
+            </p>
+            
+            <div class="hero-buttons">
+                <a href="https://www.rappi.com.pe/restaurantes/delivery/49708-el-tio-bigote?utm_source=app&utm_medium=deeplink&utm_campaign=share" class="btn-delivery btn-rappi">Pide por Rappi</a>
+                <a href="https://www.pedidosya.com.pe/restaurantes/lima/el-tio-bigote-d81125da-962e-481c-9598-e1cabd909300-menu" class="btn-delivery btn-pedidosya">Pide por PedidosYa</a>
+            </div>
+        </div>
+
+        <div class="hero-image-wrapper">
+            <img src="hamburguesa.jpg" alt="Deliciosa Hamburguesa El Tío Bigote">
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE UBICACIÓN -->
+    <section class="location-section">
+        <h2 class="section-title">NUESTRO LOCAL</h2>
+        
+        <div class="map-container">
+            <iframe 
+                src="https://maps.google.com/maps?q=El%20T%C3%ADo%20Bigote,%20Lima,%20Per%C3%BA&t=&z=15&ie=UTF8&iwloc=&output=embed" 
+                allowfullscreen="" 
+                loading="lazy" 
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Columna 1: Logo -->
+            <div class="footer-col">
+                <img src="bannerhorizontal.png" alt="El Tío Bigote" class="footer-logo">
+            </div>
+
+            <!-- Columna 2: Contacto -->
+            <div class="footer-col">
+                <h3>Contacto</h3>
+                <!-- Aquí usamos mailto: para abrir la app de correo -->
+                <p>Email: <a href="mailto:eltiobigoteoficial@gmail.com">eltiobigoteoficial@gmail.com</a></p>
+                <p>Teléfono: +51 931 007 033</p>
+            </div>
+
+            <!-- Columna 3: Redes Sociales -->
+            <div class="footer-col">
+                <h3>Redes sociales</h3>
+                <p><a href="https://www.instagram.com/eltiobigoteoficial/">Instagram</a></p>
+                <p><a href="https://www.facebook.com/ElTioBigoteOficial/?locale=es_LA">Facebook</a></p>
+            </div>
+
+            <!-- Columna 4: WhatsApp -->
+            <div class="footer-col">
+                <!-- Enlace de la API oficial de WhatsApp -->
+                <a href="https://wa.me/51931007033" target="_blank" class="btn-wa">
+                    <span class="wa-icon">💬</span> Escríbenos!
+                </a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
